@@ -1,0 +1,17 @@
+services:
+  postgres:
+    image: postgres:latest
+    restart: always
+    environment:
+      - POSTGRES_USER=teoblas
+      - POSTGRES_PASSWORD=123456
+      - POSTGRES_DB=tbdatabase
+      - TZ=UTC    # <--- AGREGÁ ESTO
+      - PGTZ=UTC  # <--- AGREGÁ ESTO TAMBIÉN
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql
+
+volumes:
+  db_data:
